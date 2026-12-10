@@ -1,0 +1,764 @@
+---
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: rule
+log-level: info
+external-controller: 0.0.0.0:9090
+proxy-providers:
+  Provider_Example:
+    type: http
+    url: https://YOUR_SUBSCRIPTION_URL_HERE
+    interval: 3600
+    path: "./proxy_provider/Provider_Example.yaml"
+    header:
+      User-Agent:
+      - clash.meta
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+    override:
+      skip-cert-verify: true
+      udp: true
+proxy-groups:
+- name: "\U0001F4E6 Notion"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - DIRECT
+  - "\U0001F310 Default"
+- name: "\U0001F34E Apple"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - DIRECT
+  - "\U0001F310 Default"
+- name: "\U0001F916 ChatGPT"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "✨ Gemini"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "✴️ Claude"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F9E0 AI"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F4E8 Telegram"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F4DE 即时通讯"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F4AC 社交媒体"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "↔️ teamviewer"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F3AC YouTube"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F3A5 Netflix"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F3B5 TikTok"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F4F8 Instagram"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F426 X"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F9D1‍\U0001F4BB GitHub"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F69D 测速工具"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F3AE Steam"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F7E6 OKX"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - DIRECT
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001F7E8 Binance"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - DIRECT
+  - "\U0001F310 Default"
+- name: "\U0001F7EA Bybit"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - DIRECT
+  - "\U0001F310 Default"
+- name: "\U0001F7E5 Adobe"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - DIRECT
+  - REJECT
+  - "\U0001F310 Default"
+- name: "\U0001F50E Google"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "☁️ cloudflare"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - "♻️ 自动选择"
+  - "\U0001F310 Default"
+- name: "\U0001FA9F Microsoft"
+  type: select
+  proxies:
+  - DIRECT
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "♻️ 自动选择"
+  - "\U0001F9ED 全部节点"
+  - "\U0001F310 Default"
+- name: "\U0001F680 手动选择"
+  type: select
+  proxies:
+  - "♻️ 自动选择"
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F9ED 全部节点"
+  - DIRECT
+- name: "\U0001F310 Default"
+  type: select
+  proxies:
+  - "\U0001F1ED\U0001F1F0 HK"
+  - "\U0001F1F9\U0001F1FC TW"
+  - "\U0001F1EF\U0001F1F5 JP"
+  - "\U0001F1F8\U0001F1EC SG"
+  - "\U0001F1FA\U0001F1F8 US"
+  - "\U0001F9CA 冷门节点"
+  - "♻️ 自动选择"
+  - "\U0001F9ED 全部节点"
+  - DIRECT
+- name: "\U0001F41F 漏网之鱼"
+  type: select
+  proxies:
+  - "\U0001F310 Default"
+  - DIRECT
+  - "♻️ 自动选择"
+  - "\U0001F9CA 冷门节点"
+  - "\U0001F680 手动选择"
+- name: "\U0001F500 非标端口"
+  type: select
+  proxies:
+  - "\U0001F41F 遵循规则"
+  - DIRECT
+- name: "\U0001F41F 遵循规则"
+  type: select
+  proxies:
+  - "\U0001F41F 漏网之鱼"
+- name: "\U0001F9ED 全部节点"
+  type: select
+  use:
+  - Provider_Example
+  filter: ".*"
+- name: "♻️ 自动选择"
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  use:
+  - Provider_Example
+  filter: ".*"
+  tolerance: 100
+- name: "\U0001F1ED\U0001F1F0 HK"
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  use:
+  - Provider_Example
+  filter: "(?i)(\U0001F1ED\U0001F1F0|香港|\\\\bHK\\\\b|hongkong)"
+  tolerance: 100
+- name: "\U0001F1F9\U0001F1FC TW"
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  use:
+  - Provider_Example
+  filter: "(?i)(\U0001F1F9\U0001F1FC|台湾|\\\\bTW\\\\b|taiwan|taipei|hinet)"
+  tolerance: 100
+- name: "\U0001F1EF\U0001F1F5 JP"
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  use:
+  - Provider_Example
+  filter: "(?i)(\U0001F1EF\U0001F1F5|日本|\\\\bJP\\\\b|tokyo|osaka)"
+  tolerance: 100
+- name: "\U0001F1F8\U0001F1EC SG"
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  use:
+  - Provider_Example
+  filter: "(?i)(\U0001F1F8\U0001F1EC|新加坡|\\\\bSG\\\\b|singapore)"
+  tolerance: 100
+- name: "\U0001F1FA\U0001F1F8 US"
+  type: url-test
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  use:
+  - Provider_Example
+  filter: "(?i)(\U0001F1FA\U0001F1F8|美国|\\\\bUS\\\\b|united states|los angeles|san
+    jose|seattle|new york)"
+  tolerance: 100
+- name: "\U0001F9CA 冷门节点"
+  type: select
+  use:
+  - Provider_Example
+  filter: "(?i)^(?!.*(\U0001F1ED\U0001F1F0|香港|\\\\bHK\\\\b|hong\\\\s*kong|\U0001F1EF\U0001F1F5|日本|\\\\bJP\\\\b|tokyo|osaka|\U0001F1F9\U0001F1FC|台湾|\\\\bTW\\\\b|taiwan|taipei|hinet|\U0001F1F8\U0001F1EC|新加坡|\\\\bSG\\\\b|singapore|\U0001F1FA\U0001F1F8|美国|\\\\bUS\\\\b|united\\\\s*states|los\\\\s*angeles|san\\\\s*jose|seattle|new\\\\s*york)).*"
+rules:
+- "GEOSITE,adobe,\U0001F7E5 Adobe"
+- GEOSITE,private,DIRECT
+- GEOIP,private,DIRECT,no-resolve
+- RULE-SET,Custom_Direct_Domain,DIRECT
+- RULE-SET,Custom_Direct_Classical_IP,DIRECT
+- "RULE-SET,Custom_Proxy_Domain,\U0001F680 手动选择"
+- "RULE-SET,Custom_Proxy_Classical_IP,\U0001F680 手动选择"
+- GEOSITE,cn,DIRECT
+- GEOIP,cn,DIRECT,no-resolve
+- GEOSITE,google-cn,DIRECT
+- GEOSITE,category-games,DIRECT
+- GEOSITE,category-public-tracker,DIRECT
+- "GEOSITE,Notion,\U0001F4E6 Notion"
+- "GEOSITE,telegram,\U0001F4E8 Telegram"
+- "GEOSITE,openai,\U0001F916 ChatGPT"
+- GEOSITE,google-gemini,✨ Gemini
+- GEOSITE,google-deepmind,✨ Gemini
+- GEOSITE,anthropic,✴️ Claude
+- "GEOSITE,category-ai-!cn,\U0001F9E0 AI"
+- "GEOSITE,apple,\U0001F34E Apple"
+- "GEOSITE,youtube,\U0001F3AC YouTube"
+- "GEOSITE,netflix,\U0001F3A5 Netflix"
+- "GEOSITE,tiktok,\U0001F3B5 TikTok"
+- "GEOSITE,instagram,\U0001F4F8 Instagram"
+- "GEOSITE,twitter,\U0001F426 X"
+- "GEOSITE,github,\U0001F9D1‍\U0001F4BB GitHub"
+- "GEOSITE,category-speedtest,\U0001F69D 测速工具"
+- "GEOSITE,steam,\U0001F3AE Steam"
+- "GEOSITE,okx,\U0001F7E6 OKX"
+- "GEOSITE,binance,\U0001F7E8 Binance"
+- "GEOSITE,bybit,\U0001F7EA Bybit"
+- "GEOSITE,category-communication,\U0001F4DE 即时通讯"
+- "GEOSITE,category-social-media-!cn,\U0001F4AC 社交媒体"
+- GEOSITE,teamviewer,↔️ teamviewer
+- GEOSITE,cloudflare,☁️ cloudflare
+- "GEOSITE,google,\U0001F50E Google"
+- "GEOSITE,microsoft,\U0001FA9F Microsoft"
+- "GEOSITE,gfw,\U0001F680 手动选择"
+- "RULE-SET,Custom_Port_Direct,\U0001F500 非标端口"
+- "MATCH,\U0001F41F 漏网之鱼"
+rule-providers:
+  Custom_Direct_Domain:
+    type: http
+    behavior: domain
+    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_Domain.yaml
+    path: "./rule_provider/Custom_Direct_Domain-domain-0eeac228cc645745.yaml"
+    format: yaml
+    interval: 28800
+  Custom_Direct_Classical_IP:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Direct_Classical_IP.yaml
+    path: "./rule_provider/Custom_Direct_Classical_IP-classical-ed5023c070be734c.yaml"
+    format: yaml
+    interval: 28800
+  Custom_Proxy_Domain:
+    type: http
+    behavior: domain
+    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Proxy_Domain.yaml
+    path: "./rule_provider/Custom_Proxy_Domain-domain-4550d05f9c37fb80.yaml"
+    format: yaml
+    interval: 28800
+  Custom_Proxy_Classical_IP:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Proxy_Classical_IP.yaml
+    path: "./rule_provider/Custom_Proxy_Classical_IP-classical-d4bee5f66bad33e9.yaml"
+    format: yaml
+    interval: 28800
+  Custom_Port_Direct:
+    type: http
+    behavior: classical
+    url: https://testingcf.jsdelivr.net/gh/Aethersailor/Custom_OpenClash_Rules@main/rule/Custom_Port_Direct.yaml
+    path: "./rule_provider/Custom_Port_Direct-classical-7ee9d14c928a5f30.yaml"
+    format: yaml
+    interval: 28800
+  oc-cn-domain:
+    type: http
+    interval: 43200
+    behavior: domain
+    format: mrs
+    url: https://fastly.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@meta/geo/geosite/cn.mrs
+    path: "./rule_provider/oc-cn-domain.mrs"
+dns:
+  enable: true
+  ipv6: false
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  listen: 0.0.0.0:7874
+  respect-rules: true
+  nameserver:
+  - https://doh.pub/dns-query#disable-ipv6=true
+  - https://dns.alidns.com/dns-query#disable-ipv6=true
+  fallback:
+  - tls://dns.google#disable-ipv6=true
+  - tls://1.1.1.1#disable-ipv6=true
+  default-nameserver:
+  - 119.29.29.29#disable-ipv6=true
+  - 223.5.5.5#disable-ipv6=true
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+  - "+.services.googleapis.cn"
+  - "+.googleapis.cn"
+  - "+.xn--ngstr-lra8j.com"
+  - "*.lan"
+  - "*.localdomain"
+  - "*.example"
+  - "*.invalid"
+  - "*.localhost"
+  - "*.test"
+  - "*.local"
+  - "*.home.arpa"
+  - "*.direct"
+  - cable.auth.com
+  - network-test.debian.org
+  - detectportal.firefox.com
+  - resolver1.opendns.com
+  - global.turn.twilio.com
+  - global.stun.twilio.com
+  - app.yinxiang.com
+  - injections.adguard.org
+  - localhost.*.weixin.qq.com
+  - "*.blzstatic.cn"
+  - "*.cmpassport.com"
+  - id6.me
+  - open.e.189.cn
+  - opencloud.wostore.cn
+  - id.mail.wo.cn
+  - mdn.open.wo.cn
+  - hmrz.wo.cn
+  - nishub1.10010.com
+  - enrichgw.10010.com
+  - "*.wosms.cn"
+  - "*.jegotrip.com.cn"
+  - "*.icitymobile.mobi"
+  - "*.pingan.com.cn"
+  - "*.cmbchina.com"
+  - "*.10099.com.cn"
+  - "*.microdone.cn"
+  - PDC._msDCS.*.*
+  - DC._msDCS.*.*
+  - GC._msDCS.*.*
+  - time.*.com
+  - time.*.gov
+  - time.*.edu.cn
+  - time.*.apple.com
+  - time-ios.apple.com
+  - time1.*.com
+  - time2.*.com
+  - time3.*.com
+  - time4.*.com
+  - time5.*.com
+  - time6.*.com
+  - time7.*.com
+  - ntp.*.com
+  - ntp1.*.com
+  - ntp2.*.com
+  - ntp3.*.com
+  - ntp4.*.com
+  - ntp5.*.com
+  - ntp6.*.com
+  - ntp7.*.com
+  - "*.time.edu.cn"
+  - "*.ntp.org.cn"
+  - "+.pool.ntp.org"
+  - time1.cloud.tencent.com
+  - music.163.com
+  - "*.music.163.com"
+  - "*.126.net"
+  - musicapi.taihe.com
+  - music.taihe.com
+  - songsearch.kugou.com
+  - trackercdn.kugou.com
+  - "*.kuwo.cn"
+  - api-jooxtt.sanook.com
+  - api.joox.com
+  - joox.com
+  - y.qq.com
+  - "*.y.qq.com"
+  - streamoc.music.tc.qq.com
+  - mobileoc.music.tc.qq.com
+  - isure.stream.qqmusic.qq.com
+  - dl.stream.qqmusic.qq.com
+  - aqqmusic.tc.qq.com
+  - amobile.music.tc.qq.com
+  - "*.xiami.com"
+  - "*.music.migu.cn"
+  - music.migu.cn
+  - "+.msftconnecttest.com"
+  - "+.msftncsi.com"
+  - localhost.ptlogin2.qq.com
+  - localhost.sec.qq.com
+  - "+.qq.com"
+  - "+.tencent.com"
+  - "+.srv.nintendo.net"
+  - "*.n.n.srv.nintendo.net"
+  - "+.cdn.nintendo.net"
+  - "+.stun.playstation.net"
+  - xbox.*.*.microsoft.com
+  - "*.*.xboxlive.com"
+  - xbox.*.microsoft.com
+  - xnotify.xboxlive.com
+  - "+.battle.net"
+  - "+.battlenet.com.cn"
+  - "+.wotgame.cn"
+  - "+.wggames.cn"
+  - "+.wowsgame.cn"
+  - "+.wargaming.net"
+  - proxy.golang.org
+  - stun.*.*
+  - stun.*.*.*
+  - "+.stun.*.*"
+  - "+.stun.*.*.*"
+  - "+.stun.*.*.*.*"
+  - "+.stun.*.*.*.*.*"
+  - heartbeat.belkin.com
+  - "*.linksys.com"
+  - "*.linksyssmartwifi.com"
+  - "*.router.asus.com"
+  - mesu.apple.com
+  - swscan.apple.com
+  - swquery.apple.com
+  - swdownload.apple.com
+  - swcdn.apple.com
+  - swdist.apple.com
+  - lens.l.google.com
+  - stun.l.google.com
+  - na.b.g-tun.com
+  - "+.nflxvideo.net"
+  - "*.square-enix.com"
+  - "*.finalfantasyxiv.com"
+  - "*.ffxiv.com"
+  - "*.ff14.sdo.com"
+  - ff.dorado.sdo.com
+  - "*.mcdn.bilivideo.cn"
+  - "+.media.dssott.com"
+  - shark007.net
+  - Mijia Cloud
+  - "+.cmbchina.com"
+  - "+.cmbimg.com"
+  - local.adguard.org
+  - "+.sandai.net"
+  - "+.n0808.com"
+  - "+.uu.163.com"
+  - ps.res.netease.com
+  - "+.pub.3gppnetwork.org"
+  - rule-set:oc-cn-domain
+  use-hosts: true
+  proxy-server-nameserver:
+  - tls://1.1.1.1#disable-ipv6=true
+  - 119.29.29.29#disable-ipv6=true
+  - 223.5.5.5#disable-ipv6=true
+redir-port: 7892
+tproxy-port: 7895
+mixed-port: 7893
+secret: YOUR_DASHBOARD_SECRET
+bind-address: "*"
+external-ui: "/usr/share/openclash/ui"
+external-ui-name: zashboard
+external-ui-url: https://codeload.github.com/Zephyruso/zashboard/zip/refs/heads/gh-pages-cdn-fonts
+keep-alive-interval: 15
+keep-alive-idle: 600
+ipv6: false
+interface-name: eth0
+tcp-concurrent: true
+unified-delay: true
+geox-url:
+  mmdb: https://testingcf.jsdelivr.net/gh/alecthw/mmdb_china_ip_list@release/lite/Country.mmdb
+  geoip: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geoip.dat
+  geosite: https://testingcf.jsdelivr.net/gh/Loyalsoldier/v2ray-rules-dat@release/geosite.dat
+  asn: https://testingcf.jsdelivr.net/gh/xishang0128/geoip@release/GeoLite2-ASN.mmdb
+sniffer:
+  enable: true
+  override-destination: false
+  sniff:
+    QUIC:
+      ports:
+      - 443
+    TLS:
+      ports:
+      - 443
+      - 8443
+    HTTP:
+      ports:
+      - 80
+      - 8080-8880
+      override-destination: false
+  force-domain:
+  - "+.netflix.com"
+  - "+.nflxvideo.net"
+  - "+.amazonaws.com"
+  - "+.media.dssott.com"
+  skip-domain:
+  - Mijia Cloud
+  - dlg.io.mi.com
+  - "+.oray.com"
+  - "+.sunlogin.net"
+  - "+.push.apple.com"
+  parse-pure-ip: true
+tun:
+  enable: true
+  stack: mixed
+  device: utun
+  dns-hijack:
+  - 127.0.0.1:53
+  endpoint-independent-nat: true
+  auto-route: false
+  auto-detect-interface: false
+  auto-redirect: false
+  strict-route: false
+  disable-icmp-forwarding: false
+  gso: true
+profile:
+  store-selected: true
+  store-fake-ip: true
+ntp:
+  enable: true
+  server: time.apple.com
+  port: 123
+  interval: 30
+  write-to-system: true
+authentication:
+- Clash:YOUR_PROXY_PASSWORD
+hosts:
+  openwrt.lan: lan
+  immortalwrt.lan: lan
+  lede.lan: lan
+  router.lan: lan
+  Openwrt.lan: lan
