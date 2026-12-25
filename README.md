@@ -12,6 +12,7 @@
 | `openclash/openclash-runtime.yaml` | **Mihomo/Clash 运行时 YAML 模板（已脱敏）**，包含完整 `dns`、`tun`、`sniffer`、`proxy-groups`、`rule-providers` 与 `rules` |
 | `new-meta.ini` | Subconverter 订阅转换分流模板（每个应用组均提供 `五区 / 冷门节点 / 全部节点 / 自动选择 / Default`，已含 `✨ Gemini`、`✴️ Claude`、`🤖 ChatGPT`） |
 | `metafenliu.ini` | Subconverter 精简分流模板（应用组不提供全节点越权，全节点仅放在 `Default / 漏网之鱼`，同样已含 `✨ Gemini`、`✴️ Claude`） |
+| `clash-verge-override.js` | **Clash Verge / Clash Verge Rev 专用 JS 扩展覆写脚本**，1:1 复刻 `new-meta.ini` + `base-meta.yaml`，零第三方订阅转换、本地直接覆写原始订阅 |
 
 ---
 
