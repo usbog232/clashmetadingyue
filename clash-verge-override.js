@@ -1,28 +1,50 @@
 /**
- * Clash Verge / Clash Verge Rev 全局扩展脚本
+ * Clash Verge / Clash Verge Rev 扩展脚本（通用版：同时兼容单订阅 proxies + 多机场 proxy-providers）
  * 1:1 复刻 usbog232/clashmetadingyue/new-meta.ini（2026-09-27 修订版）+ base-meta.yaml
  */
 
 // 1. 节点清洗：剔除机场展示 / 说明 / 防失联 / 流量提示节点
-const EXCLUDE_PROXY_REGEX =
-  /流量|套餐|到期|剩余|重置|官网|网站|最新网址|防失联|失联|官网地址|公告|通知|TG|Telegram|电报|群|频道|说明|使用说明|QQ群|客服|工单|订阅|Expire|Traffic|Reset|Remaining|Official|Website/i;
+const EXCLUDE_PATTERN =
+  "流量|套餐|到期|剩余|重置|官网|网站|最新网址|防失联|失联|官网地址|公告|通知|TG|Telegram|电报|群|频道|说明|使用说明|QQ群|客服|工单|订阅|Expire|Traffic|Reset|Remaining|Official|Website";
+const EXCLUDE_PROXY_REGEX = new RegExp(EXCLUDE_PATTERN, "i");
+const EXCLUDE_FILTER_RE2 = `(?i)(${EXCLUDE_PATTERN})`;
 
 // 2. 测速参数（与 new-meta.ini 一致：300s 间隔，300ms 容差）
 const TEST_URL = "https://www.gstatic.com/generate_204";
 const TEST_INTERVAL = 300;
 const TEST_TOLERANCE = 300;
 
-// 3. 五大地区测速组定义
+// 3. 五大地区测速组定义（同时兼容 JS RegExp 与 Mihomo Go RE2 filter）
 const REGION_DEFS = [
-  { name: "🇭🇰 HK", regex: /(🇭🇰|香港|\bHK\b|hong\s*kong)/i },
-  { name: "🇹🇼 TW", regex: /(🇹🇼|台湾|\bTW\b|taiwan|taipei|hinet)/i },
-  { name: "🇯🇵 JP", regex: /(🇯🇵|日本|\bJP\b|tokyo|osaka)/i },
-  { name: "🇸🇬 SG", regex: /(🇸🇬|新加坡|\bSG\b|singapore)/i },
+  {
+    name: "🇭🇰 HK",
+    pattern: "🇭🇰|香港|\\bHK\\b|hong\\s*kong",
+    regex: /(🇭🇰|香港|\bHK\b|hong\s*kong)/i,
+  },
+  {
+    name: "🇹🇼 TW",
+    pattern: "🇹🇼|台湾|\\bTW\\b|taiwan|taipei|hinet",
+    regex: /(🇹🇼|台湾|\bTW\b|taiwan|taipei|hinet)/i,
+  },
+  {
+    name: "🇯🇵 JP",
+    pattern: "🇯🇵|日本|\\bJP\\b|tokyo|osaka",
+    regex: /(🇯🇵|日本|\bJP\b|tokyo|osaka)/i,
+  },
+  {
+    name: "🇸🇬 SG",
+    pattern: "🇸🇬|新加坡|\\bSG\\b|singapore",
+    regex: /(🇸🇬|新加坡|\bSG\b|singapore)/i,
+  },
   {
     name: "🇺🇸 US",
+    pattern: "🇺🇸|美国|\\bUS\\b|united\\s*states|los\\s*angeles|san\\s*jose|seattle|new\\s*york",
     regex: /(🇺🇸|美国|\bUS\b|united\s*states|los\s*angeles|san\s*jose|seattle|new\s*york)/i,
   },
 ];
+
+// 冷门节点排除正则（排除五大地区 + 机场提示节点，兼容 Mihomo Go RE2）
+const COLD_EXCLUDE_RE2 = `(?i)(${REGION_DEFS.map((d) => d.pattern).join("|")}|${EXCLUDE_PATTERN})`;
 
 // 4. 外部规则集（对应 new-meta.ini 中 5 条 Aethersailor 补丁，由 Mihomo 内核定时更新）
 const RULE_PROVIDERS = {
@@ -120,28 +142,79 @@ const DNS_CONFIG = {
 };
 
 function main(config, profileName) {
-  // 容错：如果订阅里没有任何节点，原样返回
-  if (!config || !Array.isArray(config.proxies) || config.proxies.length === 0) {
+  if (!config || typeof config !== "object") {
     return config;
   }
 
-  // 清洗无效节点
-  const cleanedProxies = config.proxies.filter(
-    (p) => p && p.name && !EXCLUDE_PROXY_REGEX.test(p.name)
-  );
-  const effectiveProxies = cleanedProxies.length > 0 ? cleanedProxies : config.proxies;
-  config.proxies = effectiveProxies;
+  const rawProxies = Array.isArray(config.proxies) ? config.proxies : [];
+  const rawProviders =
+    config["proxy-providers"] && typeof config["proxy-providers"] === "object"
+      ? config["proxy-providers"]
+      : {};
+  const providerNames = Object.keys(rawProviders);
 
-  const allProxyNames = effectiveProxies.map((p) => p.name);
+  const hasProxies = rawProxies.length > 0;
+  const hasProviders = providerNames.length > 0;
 
-  // 构建五大地区测速组（自动跳过没有节点的空地区，避免 Mihomo 报错）
+  // 容错：既没有 proxies 也没有 proxy-providers 时原样返回
+  if (!hasProxies && !hasProviders) {
+    return config;
+  }
+
+  // 若存在 proxy-providers（多机场合并模式），自动补齐健康检查与默认过滤词
+  if (hasProviders) {
+    for (const pName of providerNames) {
+      const provider = rawProviders[pName];
+      if (!provider || typeof provider !== "object") continue;
+      if (!provider["health-check"]) {
+        provider["health-check"] = {
+          enable: true,
+          url: TEST_URL,
+          interval: TEST_INTERVAL,
+        };
+      }
+      if (!provider["exclude-filter"]) {
+        provider["exclude-filter"] = EXCLUDE_FILTER_RE2;
+      }
+    }
+  }
+
+  // 清洗静态 proxies 中的无效节点（如有）
+  let allProxyNames = [];
+  if (hasProxies) {
+    const cleanedProxies = rawProxies.filter(
+      (p) => p && p.name && !EXCLUDE_PROXY_REGEX.test(p.name)
+    );
+    const effectiveProxies = cleanedProxies.length > 0 ? cleanedProxies : rawProxies;
+    config.proxies = effectiveProxies;
+    allProxyNames = effectiveProxies.map((p) => p.name);
+  }
+
+  // 构建五大地区测速组
   const regionGroups = [];
   const matchedMajorSet = new Set();
 
   for (const def of REGION_DEFS) {
     const matched = allProxyNames.filter((name) => def.regex.test(name));
-    if (matched.length > 0) {
-      matched.forEach((n) => matchedMajorSet.add(n));
+    matched.forEach((n) => matchedMajorSet.add(n));
+
+    if (hasProviders) {
+      const group = {
+        name: def.name,
+        type: "url-test",
+        use: providerNames,
+        filter: `(?i)(${def.pattern})`,
+        "exclude-filter": EXCLUDE_FILTER_RE2,
+        url: TEST_URL,
+        interval: TEST_INTERVAL,
+        tolerance: TEST_TOLERANCE,
+      };
+      if (matched.length > 0) {
+        group.proxies = matched;
+      }
+      regionGroups.push(group);
+    } else if (matched.length > 0) {
+      // 纯单订阅模式：自动跳过没有节点的空地区，避免 Mihomo 报错
       regionGroups.push({
         name: def.name,
         type: "url-test",
@@ -155,8 +228,18 @@ function main(config, profileName) {
 
   // 冷门节点池（排除 HK/TW/JP/SG/US 五大区，selector 手动选择）
   const coldProxies = allProxyNames.filter((name) => !matchedMajorSet.has(name));
-  const hasColdGroup = coldProxies.length > 0;
-  if (hasColdGroup) {
+  if (hasProviders) {
+    const coldGroup = {
+      name: "🧊 冷门节点",
+      type: "select",
+      use: providerNames,
+      "exclude-filter": COLD_EXCLUDE_RE2,
+    };
+    if (coldProxies.length > 0) {
+      coldGroup.proxies = coldProxies;
+    }
+    regionGroups.push(coldGroup);
+  } else if (coldProxies.length > 0) {
     regionGroups.push({
       name: "🧊 冷门节点",
       type: "select",
@@ -328,22 +411,29 @@ function main(config, profileName) {
   ];
 
   // 5) 全部节点 & 自动测速 + 地区测速组
-  const baseNodeGroups = [
-    {
-      name: "🧭 全部节点",
-      type: "select",
-      proxies: allProxyNames,
-    },
-    {
-      name: "♻️ 自动选择",
-      type: "url-test",
-      url: TEST_URL,
-      interval: TEST_INTERVAL,
-      tolerance: TEST_TOLERANCE,
-      proxies: allProxyNames,
-    },
-    ...regionGroups,
-  ];
+  const allNodesGroup = {
+    name: "🧭 全部节点",
+    type: "select",
+  };
+  const autoSelectGroup = {
+    name: "♻️ 自动选择",
+    type: "url-test",
+    url: TEST_URL,
+    interval: TEST_INTERVAL,
+    tolerance: TEST_TOLERANCE,
+  };
+  if (hasProxies) {
+    allNodesGroup.proxies = allProxyNames;
+    autoSelectGroup.proxies = allProxyNames;
+  }
+  if (hasProviders) {
+    allNodesGroup.use = providerNames;
+    allNodesGroup["exclude-filter"] = EXCLUDE_FILTER_RE2;
+    autoSelectGroup.use = providerNames;
+    autoSelectGroup["exclude-filter"] = EXCLUDE_FILTER_RE2;
+  }
+
+  const baseNodeGroups = [allNodesGroup, autoSelectGroup, ...regionGroups];
 
   // 汇总全部策略组
   config["proxy-groups"] = [...appGroups, ...fallbackGroups, ...baseNodeGroups];
